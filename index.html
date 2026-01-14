@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الامتحانات | مستر كيرلس وديع </title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --yellow: #FFE66D;
+            --dark: #292f36;
+            --story1: #45aaf2; /* Ocean Blue */
+            --story2: #a55eea; /* Purple */
+            --white: #ffffff;
+            --shadow: 0 10px 0 rgba(0,0,0,0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Floating Bubbles Animation --- */
+        .circles {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: -1;
+        }
+        .circles li {
+            position: absolute; display: block; list-style: none;
+            width: 20px; height: 20px; background: rgba(255, 255, 255, 0.4);
+            animation: animate 25s linear infinite; bottom: -150px; border-radius: 50%;
+        }
+        .circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .circles li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .circles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .circles li:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .circles li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .circles li:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .circles li:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+        @keyframes animate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        /* --- Main Container --- */
+        .app-container {
+            width: 95%;
+            max-width: 800px;
+            margin: 40px auto;
+            perspective: 1000px;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border: 5px solid white;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        /* --- Typography --- */
+        h1 { color: var(--primary); font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); }
+        h2 { color: var(--dark); font-size: 1.5rem; margin-bottom: 30px; }
+        .badge { background: var(--yellow); padding: 5px 15px; border-radius: 50px; color: var(--dark); font-weight: bold; font-size: 0.9rem; }
+
+        /* --- Inputs --- */
+        input[type="text"], input[type="tel"] {
+            width: 100%;
+            padding: 20px;
+            border: 3px solid #ddd;
+            border-radius: 20px;
+            font-size: 1.3rem;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+            background: #f8f9fa;
+            color: var(--dark);
+            font-family: 'Cairo', sans-serif;
+            margin-bottom: 10px;
+        }
+        input[type="text"]:focus, input[type="tel"]:focus { border-color: var(--secondary); transform: scale(1.02); background: #fff; }
+
+        /* --- 3D Buttons --- */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 20px;
+            position: relative;
+            transition: all 0.1s;
+            color: white;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        /* Button Colors */
+        .btn-start { background: var(--primary); box-shadow: 0 8px 0 #d63031; }
+        .btn-start:active { transform: translateY(8px); box-shadow: 0 0 0 #d63031; }
+
+        .btn-s1 { background: var(--story1); box-shadow: 0 6px 0 #2d98da; color: white; margin-top: 0; font-size: 1.1rem; }
+        .btn-s1:active { transform: translateY(6px); box-shadow: 0 0 0 #2d98da; }
+
+        .btn-s2 { background: var(--story2); box-shadow: 0 6px 0 #8854d0; color: white; margin-top: 0; font-size: 1.1rem; }
+        .btn-s2:active { transform: translateY(6px); box-shadow: 0 0 0 #8854d0; }
+
+        .btn-true { background: #20bf6b; box-shadow: 0 8px 0 #009432; font-size: 1.8rem; }
+        .btn-true:active { transform: translateY(8px); box-shadow: 0 0 0 #009432; }
+
+        .btn-false { background: #eb3b5a; box-shadow: 0 8px 0 #c41e3a; font-size: 1.8rem; }
+        .btn-false:active { transform: translateY(8px); box-shadow: 0 0 0 #c41e3a; }
+
+        .btn-whatsapp { background: #25D366; box-shadow: 0 8px 0 #128C7E; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-whatsapp:active { transform: translateY(8px); box-shadow: 0 0 0 #128C7E; }
+
+        /* --- Views --- */
+        .view { display: none; opacity: 0; transition: opacity 0.5s; }
+        .view.active { display: block; opacity: 1; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* --- Dashboard Grid --- */
+        .story-section { margin-top: 20px; padding: 20px; border-radius: 20px; background: rgba(0,0,0,0.03); border: 2px dashed rgba(0,0,0,0.1); }
+        .story-title { font-size: 1.4rem; font-weight: bold; margin-bottom: 15px; display: block; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px; }
+
+        /* --- Quiz UI --- */
+        .progress-bar { width: 100%; height: 15px; background: #eee; border-radius: 10px; overflow: hidden; margin-bottom: 20px; border: 2px solid rgba(0,0,0,0.1); }
+        .fill { height: 100%; background: linear-gradient(90deg, #FF6B6B, #ffe66d); width: 0%; transition: 0.3s; }
+        .question-text { font-size: 1.6rem; font-weight: bold; color: var(--dark); margin: 30px 0; line-height: 1.5; }
+        .tf-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+        
+        /* --- Result --- */
+        .score-circle { 
+            width: 150px; height: 150px; background: var(--secondary); border-radius: 50%; 
+            margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; font-weight: 900; color: white; border: 5px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-20px);} 60% {transform: translateY(-10px);} }
+
+        /* --- Footer --- */
+        footer { margin-top: 40px; text-align: center; color: var(--dark); font-weight: bold; opacity: 0.8; }
+        
+        /* --- Toast --- */
+        #toast { visibility: hidden; background-color: #333; color: #fff; text-align: center; border-radius: 50px; padding: 16px 30px; position: fixed; z-index: 100; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 1.1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+
+        /* --- Review --- */
+        .review-item { text-align: right; background: white; padding: 10px; margin-bottom: 10px; border-radius: 10px; border-right: 5px solid #ccc; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .correct-border { border-color: #20bf6b; }
+        .wrong-border { border-color: #eb3b5a; }
+
+        /* Teacher Input Box */
+        .teacher-box {
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px dashed #25D366;
+            margin: 20px 0;
+        }
+
+        /* Teacher list */
+        .teacher-list { text-align: left; max-height: 60vh; overflow: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px 6px; border-bottom: 1px solid #eee; font-size: 0.95rem; }
+        th { background: #fafafa; position: sticky; top: 0; z-index: 2; }
+        .small-muted { font-size: 0.85rem; color: #666; }
+
+        /* responsive tweaks */
+        @media (max-width:600px) {
+            .grid-container { grid-template-columns: repeat(2,1fr); }
+            table, th, td { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <ul class="circles"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+
+    <div class="app-container">
+        
+        <div id="login-view" class="view active card">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🎓</div>
+            <h1>أهلاً يا بطل انا MR : Kerolos Wadie ❤❤</h1>
+            <h2>منصة الامتحانات التفاعلية</h2>
+            <div style="position: relative;">
+                <input type="text" id="student-name" placeholder="اكتب اسمك هنا...">
+            </div>
+            <button class="btn btn-start" onclick="app.login()">🚀 ابدأ رحلة التفوق</button>
+            <p style="margin-top: 20px; color: #666; font-size: 0.9rem;">إعداد : Gerges Reda </p>
+        </div>
+
+        <div id="dashboard-view" class="view card" style="max-width: 900px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 id="welcome-msg" style="margin:0; color:var(--primary);">أهلاً بك</h2>
+                <button onclick="app.logout()" style="background:#ff7675; color:white; border:none; padding:5px 15px; border-radius:20px; cursor:pointer;">خروج 🏃‍♂️</button>
+            </div>
+            
+            <div class="story-section" style="border-color: var(--story1);">
+                <span class="story-title" style="color: var(--story1);">🌊 Story 1: Hidden Island</span>
+                <div class="grid-container" id="grid-story1"></div>
+            </div>
+
+            <div class="story-section" style="border-color: var(--story2);">
+                <span class="story-title" style="color: var(--story2);">🤖 Story 2: Little Inventor</span>
+                <div class="grid-container" id="grid-story2"></div>
+            </div>
+        </div>
+
+        <div id="quiz-view" class="view card">
+            <div class="progress-bar"><div class="fill" id="progress-fill"></div></div>
+            
+            <div style="display:flex; justify-content:space-between; color:#888; font-weight:bold;">
+                <span id="model-display">Model 1</span>
+                <span id="q-counter">1/20</span>
+            </div>
+            
+            <div id="question-container">
+                </div>
+
+            <div class="tf-container">
+                <button class="btn btn-true" onclick="app.selectOption(true)">✔ TRUE</button>
+                <button class="btn btn-false" onclick="app.selectOption(false)">✖ FALSE</button>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button class="btn" style="background:#b2bec3; box-shadow: 0 6px 0 #636e72; font-size:1rem; padding:10px;" onclick="app.prevQuestion()">السابق</button>
+                <button class="btn" style="background:#0984e3; box-shadow: 0 6px 0 #005aa7; font-size:1rem; padding:10px;" onclick="app.nextQuestion()" id="next-btn">التالي ➡</button>
+            </div>
+        </div>
+
+        <div id="result-view" class="view card">
+            <div id="confetti-container"></div>
+            <h1>🎉 مبروك يا بطل! 🎉</h1>
+            <p>لقد أنهيت الامتحان بنجاح</p>
+            
+            <div class="score-circle" id="score-display">100%</div>
+            <p id="score-text" style="font-size: 1.2rem; margin-bottom: 20px; color: #555;"></p>
+
+            <!-- Teacher box removed — ارسال النتيجة سيتم تلقائياً -->
+            
+            <button class="btn" style="background: #6c5ce7; box-shadow: 0 8px 0 #4834d4; margin-top: 15px;" onclick="app.toggleReview()">🔍 مراجعة الإجابات</button>
+            <button class="btn" style="background: #b2bec3; box-shadow: 0 8px 0 #636e72; margin-top: 15px;" onclick="app.returnHome()">🏠 العودة للرئيسية</button>
+
+            <div id="review-container" style="display:none; margin-top: 30px; text-align: left;"></div>
+        </div>
+
+        <!-- Teacher view (hidden unless teacher logs in) -->
+        <div id="teacher-view" class="view card" style="max-width: 900px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; color:var(--primary);">لوحة المعلّم - كيرلس وديع ناشد</h2>
+                <div>
+                    <button onclick="app.logout()" style="background:#ff7675; color:white; border:none; padding:5px 15px; border-radius:20px; cursor:pointer;">تسجيل خروج</button>
+                    <button onclick="app.clearSubmissionsConfirm()" style="background:#e17055; color:white; border:none; padding:5px 15px; border-radius:20px; cursor:pointer;">مسح كل النتائج</button>
+                </div>
+            </div>
+
+            <p class="small-muted" style="margin-top:8px;">هنا تجد كل الطلاب الذين أتمّوا الامتحان — اضغط "عرض" لكل طالب لرؤية تفاصيل الإجابات.</p>
+
+            <div class="teacher-list" style="margin-top:12px;">
+                <table id="teacher-table">
+                    <thead>
+                        <tr>
+                            <th>الطالب</th>
+                            <th>القصة</th>
+                            <th>النموذج</th>
+                            <th>النتيجة</th>
+                            <th>الوقت</th>
+                            <th>عرض</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-list"></tbody>
+                </table>
+            </div>
+
+            <div id="teacher-detail" style="margin-top:16px; text-align:left; display:none;">
+                <h3>تفاصيل الطالب</h3>
+                <div id="detail-content"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        Designed & Prepared with ❤️ by<br><strong>Mr. Kerolos Wadie </strong>
+    </footer>
+
+    <div id="toast">تنبيه</div>
+
+<script type="module">
+/**
+ * Firebase-enabled platform (keeps original look).
+ * Teacher username: "كيرلس وديع ناشد"
+ * Teacher password: "1234567890"
+ * Auto-send to WhatsApp number: 01287493675 -> wa.me format: 201287493675
+ */
+
+// ---------- Firebase imports (v9 modular from CDN) ----------
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+import { getDatabase, ref, push, set, onValue, remove, child, get } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-database.js";
+
+// ------- Firebase config (from user) -------
+const firebaseConfig = {
+  apiKey: "AIzaSyC21v0RRCOgClV7VisYbrWhbQ9bRCRwq9A",
+  authDomain: "khdmty99.firebaseapp.com",
+  databaseURL: "https://khdmty99-default-rtdb.firebaseio.com",
+  projectId: "khdmty99",
+  storageBucket: "khdmty99.firebasestorage.app",
+  messagingSenderId: "556337482872",
+  appId: "1:556337482872:web:e803f89ac54426c5b1b18d",
+  measurementId: "G-6M34G9R3BL"
+};
+
+// Initialize Firebase app + database
+const fbApp = initializeApp(firebaseConfig);
+const db = getDatabase(fbApp);
+
+// ---------- Config ----------
+const TEACHER_USERNAME = "كيرلس وديع ناشد";
+const TEACHER_PASSWORD = "1234567890";
+const AUTO_WHATSAPP_NUMBER = "201287493675"; // 01287493675 in wa.me format
+
+// ---------- Question Banks ----------
+const STORY1_BANK = [
+    {id: 101, q: "Hany and his friends lived in a busy city.", a: false}, 
+    {id: 102, q: "The map showed a 'Hidden Island' across the sea.", a: true}, 
+    {id: 103, q: "Sami was the bravest member of the group.", a: false}, 
+    {id: 104, q: "Faris led the group carefully so no one got hurt.", a: true}, 
+    {id: 105, q: "Malik used his creativity to draw maps.", a: true}, 
+    {id: 106, q: "Sami discovered a waterfall on the island.", a: false}, 
+    {id: 107, q: "One of the rules was that Hany is the boss.", a: false}, 
+    {id: 108, q: "They found beautiful shells and shiny stones.", a: true}, 
+    {id: 109, q: "Hany suggested they split into pairs to explore.", a: true}, 
+    {id: 110, q: "The friends argued and fought on the island.", a: false}, 
+    {id: 111, q: "When they felt tired, they sat by the water and shared stories.", a: true}, 
+    {id: 112, q: "Sami felt free to be himself on the island.", a: true}, 
+    {id: 113, q: "The friends packed a computer for their trip.", a: false}, 
+    {id: 114, q: "The sky was pink when they sailed back home.", a: true}, 
+    {id: 115, q: "The friends became known as 'The Island Explorers'.", a: true}, 
+    {id: 116, q: "Faris said they have the freedom to destroy nature.", a: false}, 
+    {id: 117, q: "Malik sketched the scenery because he loved drawing.", a: true}, 
+    {id: 118, q: "The caves on the island were described as mysterious.", a: true}, 
+    {id: 119, q: "To 'appreciate' means to hate something.", a: false}, 
+    {id: 120, q: "A compass helps you know directions.", a: true}, 
+    {id: 121, q: "Hany believes leadership is about being the loudest.", a: false}, 
+    {id: 122, q: "Teamwork means working together and listening to ideas.", a: true}, 
+    {id: 123, q: "The friends found strange plants on the island.", a: true}, 
+    {id: 124, q: "The friends lived in a mountain village.", a: false}, 
+    {id: 125, q: "Sami was the shy one in the group.", a: true}, 
+    {id: 126, q: "They traveled to the island by plane.", a: false}, 
+    {id: 127, q: "Faris did not care about safety.", a: false}, 
+    {id: 128, q: "The story teaches us to respect each other's thoughts.", a: true}, 
+    {id: 129, q: "They found a hidden castle on the island.", a: false}, 
+    {id: 130, q: "The friends returned home feeling sad.", a: false}, 
+];
+
+const STORY2_BANK = [
+    {id: 201, q: "Amal loved to paint pictures of flowers.", a: false}, 
+    {id: 202, q: "Amal's room was full of old toys and wires.", a: true}, 
+    {id: 203, q: "The other children called Amal 'strange' at first.", a: true}, 
+    {id: 204, q: "Amal decided to build a wooden boat for the fair.", a: false}, 
+    {id: 205, q: "Yara encouraged Amal to be herself.", a: true}, 
+    {id: 206, q: "Amal's parents told her to hide her identity.", a: false}, 
+    {id: 207, q: "Amal gave up when the wires kept breaking.", a: false}, 
+    {id: 208, q: "The robot finally blinked and said 'Hello'.", a: true}, 
+    {id: 209, q: "Amal copied her project from another student.", a: false}, 
+    {id: 210, q: "Amal used the internet safely and checked sources.", a: true}, 
+    {id: 211, q: "The robot said: 'Be yourself. Never give up!'", a: true}, 
+    {id: 212, q: "The other children laughed at Amal at the end of the fair.", a: false}, 
+    {id: 213, q: "The teacher praised Amal for her determination and honesty.", a: true}, 
+    {id: 214, q: "To 'persevere' means to stop trying.", a: false}, 
+    {id: 215, q: "Amal shared her personal information online.", a: false}, 
+    {id: 216, q: "Yara showed empathy when Amal felt frustrated.", a: true}, 
+    {id: 217, q: "The event at school was called the 'Sports Fair'.", a: false}, 
+    {id: 218, q: "Amal asked for permission before downloading files.", a: true}, 
+    {id: 219, q: "Amal felt proud because she won a lot of money.", a: false}, 
+    {id: 220, q: "Digital responsibility means using the internet safely.", a: true}, 
+    {id: 221, q: "Amal's robot had green eyes.", a: false}, 
+    {id: 222, q: "To be 'curious' means wanting to learn something.", a: true}, 
+    {id: 223, q: "Amal worked day and night to fix the robot.", a: true}, 
+    {id: 224, q: "The teacher was angry with Amal's project.", a: false}, 
+    {id: 225, q: "Honesty was one of the values Amal showed.", a: true}, 
+    {id: 226, q: "The robot worked perfectly from the very beginning.", a: false}, 
+    {id: 227, q: "Amal inspired others to follow their dreams.", a: true}, 
+    {id: 228, q: "Identity is what makes you special.", a: true}, 
+    {id: 229, q: "Amal built the robot alone without any encouragement.", a: false}, 
+    {id: 230, q: "The story teaches us that it is okay to make mistakes.", a: true}, 
+];
+
+// ---------- APP ENGINE ----------
+const app = {
+    studentName: "",
+    currentStory: 1,
+    currentModel: 1,
+    questions: [],
+    userAnswers: [],
+    currentQIndex: 0,
+    score: 0,
+    isTeacher: false,
+    submissionsCache: [],
+
+    init: function() {
+        // Generate Story 1 Buttons
+        let htmlS1 = '';
+        for(let i=1; i<=5; i++) {
+            htmlS1 += `<button class="btn btn-s1" onclick="app.startExam(1, ${i})">نموذج ${i}</button>`;
+        }
+        document.getElementById('grid-story1').innerHTML = htmlS1;
+
+        // Generate Story 2 Buttons
+        let htmlS2 = '';
+        for(let i=1; i<=5; i++) {
+            htmlS2 += `<button class="btn btn-s2" onclick="app.startExam(2, ${i})">نموذج ${i}</button>`;
+        }
+        document.getElementById('grid-story2').innerHTML = htmlS2;
+
+        // Add Enter Key Listener for Login
+        document.getElementById('student-name').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                app.login();
+            }
+        });
+
+        // Listen for realtime changes in Firebase submissions node
+        const subsRef = ref(db, 'submissions');
+        onValue(subsRef, (snapshot) => {
+            const val = snapshot.val() || {};
+            const arr = Object.keys(val).map(k => ({ key: k, data: val[k] }));
+            // sort newest first by timestamp
+            arr.sort((a,b) => {
+                const ta = a.data.timestamp || '';
+                const tb = b.data.timestamp || '';
+                return tb.localeCompare(ta);
+            });
+            this.submissionsCache = arr;
+            this.renderTeacherList();
+        }, (err) => {
+            console.error('DB read error', err);
+        });
+    },
+
+    login: function() {
+        const name = document.getElementById('student-name').value.trim();
+        if(!name || name.length < 2) {
+            this.showToast("⚠️ اكتب اسم صحيح");
+            return;
+        }
+
+        // Teacher flow (hidden — no visible note)
+        if(name === TEACHER_USERNAME) {
+            const pwd = prompt("كلمة المرور:");
+            if(pwd === null) {
+                this.showToast("تم إلغاء الدخول");
+                return;
+            }
+            if(pwd === TEACHER_PASSWORD) {
+                this.isTeacher = true;
+                document.getElementById('welcome-msg').innerText = `أهلاً يا أستاذ: ${TEACHER_USERNAME}`;
+                this.switchView('teacher-view');
+                this.renderTeacherList();
+                return;
+            } else {
+                this.showToast("كلمة المرور غير صحيحة");
+                return;
+            }
+        }
+
+        // Student flow
+        if(name === TEACHER_USERNAME) { this.showToast("اسم مستخدم غير مسموح"); return; }
+        this.studentName = name;
+        this.isTeacher = false;
+        document.getElementById('welcome-msg').innerText = `أهلاً بك يا بطل: ${name}`;
+        this.switchView('dashboard-view');
+    },
+
+    logout: function() {
+        this.studentName = "";
+        this.isTeacher = false;
+        document.getElementById('student-name').value = "";
+        document.getElementById('detail-content').innerHTML = "";
+        document.getElementById('teacher-detail').style.display = 'none';
+        this.switchView('login-view');
+    },
+
+    startExam: function(storyNum, modelNum) {
+        if(this.isTeacher) {
+            this.showToast("المعلم لا يمكنه أداء الامتحان");
+            return;
+        }
+        this.currentStory = storyNum;
+        this.currentModel = modelNum;
+        this.userAnswers = [];
+        this.currentQIndex = 0;
+
+        const sourceBank = storyNum === 1 ? STORY1_BANK : STORY2_BANK;
+        const shuffled = [...sourceBank].sort(() => 0.5 - Math.random());
+        this.questions = shuffled.slice(0, 20);
+
+        const storyTitle = storyNum === 1 ? "Hidden Island" : "Little Inventor";
+        document.getElementById('model-display').innerText = `${storyTitle} - Model ${modelNum}`;
+        this.renderQuestion();
+        this.switchView('quiz-view');
+    },
+
+    renderQuestion: function() {
+        const q = this.questions[this.currentQIndex];
+        
+        // Progress Bar
+        const percent = ((this.currentQIndex) / 20) * 100;
+        const fill = document.getElementById('progress-fill');
+        if(fill) fill.style.width = `${percent}%`;
+        document.getElementById('q-counter').innerText = `${this.currentQIndex + 1}/20`;
+
+        document.getElementById('question-container').innerHTML = `
+            <div class="question-text">${q.q}</div>
+        `;
+
+        document.getElementById('next-btn').style.background = "#0984e3";
+        document.getElementById('next-btn').innerText = this.currentQIndex === 19 ? "تسليم الامتحان 🏁" : "التالي ➡";
+    },
+
+    selectOption: function(val) {
+        this.userAnswers[this.currentQIndex] = val;
+        this.showToast(val ? "اخترت: TRUE" : "اخترت: FALSE");
+        
+        // Visual feedback on next button
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.background = "#00b894";
+    },
+
+    nextQuestion: function() {
+        if(this.userAnswers[this.currentQIndex] === undefined) {
+            this.showToast("✋ لازم تختار إجابة الأول!");
+            return;
+        }
+
+        if(this.currentQIndex < 19) {
+            this.currentQIndex++;
+            this.renderQuestion();
+        } else {
+            this.submitExam();
+        }
+    },
+
+    prevQuestion: function() {
+        if(this.currentQIndex > 0) {
+            this.currentQIndex--;
+            this.renderQuestion();
+        }
+    },
+
+    submitExam: async function() {
+        let correctCount = 0;
+        this.questions.forEach((q, index) => {
+            if(this.userAnswers[index] === q.a) correctCount++;
+        });
+
+        this.score = Math.round((correctCount / 20) * 100);
+        document.getElementById('score-display').innerText = `${this.score}%`;
+        document.getElementById('score-text').innerText = `أجبت على ${correctCount} من 20 سؤال بشكل صحيح`;
+
+        // Generate Review
+        let html = '';
+        this.questions.forEach((q, idx) => {
+            const userAns = this.userAnswers[idx];
+            const isCorrect = userAns === q.a;
+            const borderClass = isCorrect ? 'correct-border' : 'wrong-border';
+            
+            html += `
+                <div class="review-item ${borderClass}">
+                    <div style="font-weight:bold; margin-bottom:5px;">${idx+1}. ${q.q}</div>
+                    <div style="font-size:0.9rem;">
+                        ${isCorrect ? '✅ إجابة صحيحة' : `❌ خطأ (الصواب: ${q.a})`}
+                    </div>
+                </div>
+            `;
+        });
+        document.getElementById('review-container').innerHTML = html;
+
+        // Save submission to Firebase Realtime DB under 'submissions'
+        const submission = {
+            student: this.studentName || "مجهول",
+            story: this.currentStory === 1 ? "Hidden Island" : "Little Inventor",
+            model: this.currentModel,
+            score: this.score,
+            correctCount: correctCount,
+            answers: this.questions.map((q, idx) => ({ id: q.id, q: q.q, correct: q.a, answer: this.userAnswers[idx] === undefined ? null : this.userAnswers[idx] })),
+            timestamp: new Date().toISOString()
+        };
+
+        try {
+            const subsRef = ref(db, 'submissions');
+            const newRef = push(subsRef);
+            await set(newRef, submission);
+            // update local fallback copy
+            try {
+                const arr = JSON.parse(localStorage.getItem('exam_submissions') || "[]");
+                arr.push({ key: newRef.key, data: submission });
+                localStorage.setItem('exam_submissions', JSON.stringify(arr));
+            } catch (e) {}
+            this.showToast('تم تسليم الامتحان وتخزين النتيجة');
+        } catch (err) {
+            console.error('Firebase write error:', err);
+            this.showToast('خطأ في حفظ النتيجة على السحابة — تم حفظ محلياً إن أمكن');
+            try {
+                const arr = JSON.parse(localStorage.getItem('exam_submissions') || "[]");
+                arr.push({ key: 'local_' + Date.now(), data: submission });
+                localStorage.setItem('exam_submissions', JSON.stringify(arr));
+            } catch (e) {}
+        }
+
+        // 🔥 إرسال النتيجة تلقائيًا (فتح واتساب)
+        const text = `*نتيجة امتحان مستر كيرلس وديع*%0A------------------%0A*الطالب:* ${encodeURIComponent(this.studentName)}%0A*القصة:* ${submission.story}%0A*النموذج:* ${submission.model}%0A*النتيجة:* ${submission.score}%25%0A------------------`;
+        window.open(`https://wa.me/${AUTO_WHATSAPP_NUMBER}?text=${text}`, '_blank');
+
+        this.switchView('result-view');
+        this.celebrate();
+    },
+
+    renderTeacherList: function() {
+        const tbody = document.getElementById('teacher-list');
+        if(!tbody) return;
+        const arr = this.submissionsCache || [];
+        if(arr.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:12px;">لا توجد نتائج حتى الآن</td></tr>`;
+            return;
+        }
+        let rows = '';
+        arr.forEach((entry) => {
+            const s = entry.data;
+            const time = s.timestamp ? new Date(s.timestamp).toLocaleString() : '';
+            rows += `
+                <tr>
+                    <td>${escapeHtml(s.student)}</td>
+                    <td>${escapeHtml(s.story)}</td>
+                    <td style="text-align:center;">${s.model}</td>
+                    <td style="text-align:center; font-weight:bold;">${s.score}%</td>
+                    <td style="text-align:center;">${time}</td>
+                    <td style="text-align:center;"><button class="btn" style="background:#0984e3; padding:6px 8px; font-size:0.95rem;" onclick="app.viewSubmission('${entry.key}')">عرض</button></td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = rows;
+    },
+
+    viewSubmission: async function(key) {
+        if(!key) { this.showToast('سجل غير موجود'); return; }
+        try {
+            const snap = await get(child(ref(db), `submissions/${key}`));
+            let s = null;
+            if(snap.exists()) s = snap.val();
+            else {
+                // fallback to localStorage
+                const localArr = JSON.parse(localStorage.getItem('exam_submissions') || "[]");
+                const found = localArr.find(it => it.key === key);
+                if(found) s = found.data;
+            }
+            if(!s) { this.showToast('السجل غير موجود'); return; }
+
+            let html = `<p><strong>الطالب:</strong> ${escapeHtml(s.student)}</p>`;
+            html += `<p><strong>القصة:</strong> ${escapeHtml(s.story)} — <strong>النموذج:</strong> ${s.model} — <strong>النتيجة:</strong> ${s.score}%</p>`;
+            html += `<p class="small-muted"><strong>وقت التسليم:</strong> ${new Date(s.timestamp).toLocaleString()}</p>`;
+            html += `<hr>`;
+            s.answers.forEach((a, idx) => {
+                const ans = a.answer === null ? 'لم يُجب' : (a.answer ? 'TRUE' : 'FALSE');
+                const corr = a.correct ? 'TRUE' : 'FALSE';
+                const ok = (a.answer === a.correct) ? '✅' : '❌';
+                html += `<div class="review-item ${ (a.answer === a.correct) ? 'correct-border' : 'wrong-border' }">
+                            <div style="font-weight:bold; margin-bottom:6px;">${idx+1}. ${escapeHtml(a.q)}</div>
+                            <div style="font-size:0.95rem;">إجابة الطالب: <strong>${ans}</strong> — الصواب: <strong>${corr}</strong> ${ok}</div>
+                         </div>`;
+            });
+            document.getElementById('detail-content').innerHTML = html;
+            document.getElementById('teacher-detail').style.display = 'block';
+            this.switchView('teacher-view');
+        } catch (err) {
+            console.error(err);
+            this.showToast('خطأ في جلب السجل');
+        }
+    },
+
+    clearSubmissionsConfirm: function() {
+        if(!confirm('هل أنت متأكد من مسح كل نتائج الطلاب من قاعدة البيانات؟')) return;
+        remove(ref(db, 'submissions')).then(() => {
+            localStorage.removeItem('exam_submissions');
+            this.showToast('تم مسح كل النتائج');
+        }).catch(err => {
+            console.error(err);
+            this.showToast('خطأ أثناء المسح');
+        });
+    },
+
+    celebrate: function() {
+        if(this.score > 50) {
+            // small confetti creation
+            const colors = ['#ff7675', '#74b9ff', '#55efc4', '#ffeaa7', '#a29bfe'];
+            let confettiHtml = '';
+            for(let i=0; i<40; i++) {
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const animDuration = Math.random() * 3 + 2;
+                confettiHtml += `<div style="position:fixed; top:-10px; left:${left}%; width:10px; height:10px; background:${color}; animation: fall ${animDuration}s linear forwards;"></div>`;
+            }
+            const container = document.getElementById('confetti-container');
+            container.innerHTML = confettiHtml;
+            const style = document.createElement('style');
+            style.innerHTML = `@keyframes fall { to { transform: translateY(100vh) rotate(720deg); } }`;
+            document.head.appendChild(style);
+        }
+    },
+
+    toggleReview: function() {
+        const div = document.getElementById('review-container');
+        div.style.display = div.style.display === 'none' ? 'block' : 'none';
+    },
+
+    returnHome: function() {
+        this.switchView('dashboard-view');
+        document.getElementById('confetti-container').innerHTML = '';
+    },
+
+    switchView: function(viewId) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(viewId).classList.add('active');
+        window.scrollTo(0,0);
+    },
+
+    showToast: function(msg) {
+        const t = document.getElementById('toast');
+        t.innerText = msg;
+        t.className = "show";
+        setTimeout(() => { t.className = t.className.replace("show", ""); }, 3000);
+    }
+};
+
+// helper
+function escapeHtml(str) {
+    if(!str && str !== 0) return '';
+    return String(str).replace(/[&<>"'\/]/g, function (s) {
+        const entityMap = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','/':'&#x2F;'};
+        return entityMap[s];
+    });
+}
+
+// start app
+document.addEventListener('DOMContentLoaded', () => { app.init(); });
+
+// expose app for debugging (optional)
+window.app = app;
+
+</script>
+</body>
+</html>
